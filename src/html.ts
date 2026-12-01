@@ -46,7 +46,7 @@ const getStringContent = (node: AstNode) => {
 
 const trailing = (url: string) => {
   const [p, f] = url.split('#');
-  return (p.endsWith('/') ? p : p + '/') + (f ? '#' + f : '');
+  return (p.endsWith('/') || path.posix.extname(p) ? p : p + '/') + (f ? '#' + f : '');
 };
 
 const addStringContent = (node: AstNode, buffer: string[]) => {

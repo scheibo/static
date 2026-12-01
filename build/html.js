@@ -78,7 +78,7 @@ const getStringContent = (node) => {
 };
 const trailing = (url) => {
     const [p, f] = url.split('#');
-    return (p.endsWith('/') ? p : p + '/') + (f ? '#' + f : '');
+    return (p.endsWith('/') || path.posix.extname(p) ? p : p + '/') + (f ? '#' + f : '');
 };
 const addStringContent = (node, buffer) => {
     if ('text' in node) {
